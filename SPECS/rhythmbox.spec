@@ -5,12 +5,16 @@
 Name: rhythmbox
 Summary: Music Management Application
 Version: 2.99.1
-Release: 1%{?dist}
+Release: 3%{?dist}
 License: GPLv2+ with exceptions and GFDL
 Group: Applications/Multimedia
 URL: http://projects.gnome.org/rhythmbox/
 #VCS: git://git.gnome.org/rhythmbox
 Source: http://download.gnome.org/sources/rhythmbox/2.99/%{name}-%{version}.tar.xz
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1074974
+# https://bugzilla.gnome.org/show_bug.cgi?id=706470
+Patch0: 0001-metadata-GDBusServer-new-connection-signal-needs-a-r.patch
 
 Requires: gnome-icon-theme-legacy
 Requires: gtk3%{?_isa} >= %{gtk3_version}
@@ -74,6 +78,7 @@ a Rhythmbox plugin.
 
 %prep
 %setup -q
+%patch0 -p1
 
 %build
 %configure \
@@ -171,6 +176,13 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas >&/dev/null || :
 %{_datadir}/gir-1.0/*.gir
 
 %changelog
+* Thu Mar 13 2014 Bastien Nocera <bnocera@redhat.com> 2.99.1-3
+- Fix import failing for all file types
+Resolves: #1074974
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2.99.1-2
+- Mass rebuild 2013-12-27
+
 * Sat Apr 13 2013 Kalev Lember <kalevlember@gmail.com> 2.99.1-1
 - Update to 2.99.1
 
