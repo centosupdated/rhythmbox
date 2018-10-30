@@ -4,15 +4,13 @@
 
 Name: rhythmbox
 Summary: Music Management Application
-Version: 3.4.1
-Release: 1%{?dist}
+Version: 3.4.2
+Release: 2%{?dist}
 License: GPLv2+ with exceptions and GFDL
 URL: https://wiki.gnome.org/Apps/Rhythmbox
 #VCS: git://git.gnome.org/rhythmbox
 Source: https://download.gnome.org/sources/rhythmbox/3.4/%{name}-%{version}.tar.xz
 
-BuildRequires: pkgconfig(clutter-gst-2.0)
-BuildRequires: pkgconfig(clutter-gtk-1.0)
 BuildRequires: pkgconfig(gobject-introspection-1.0) >= 0.10.0
 BuildRequires: pkgconfig(grilo-0.3) >= 0.3.0
 BuildRequires: pkgconfig(gstreamer-1.0)
@@ -29,7 +27,6 @@ BuildRequires: pkgconfig(libpeas-gtk-1.0)
 BuildRequires: pkgconfig(libsecret-1) >= %{libsecret_version}
 BuildRequires: pkgconfig(libsoup-2.4) >= 2.34.0
 BuildRequires: pkgconfig(libxml-2.0)
-BuildRequires: pkgconfig(mx-1.0)
 BuildRequires: pkgconfig(tdb)
 BuildRequires: pkgconfig(totem-plparser) >= 3.2.0
 BuildRequires: gettext
@@ -38,6 +35,7 @@ BuildRequires: itstool
 BuildRequires: kernel-headers
 BuildRequires: libappstream-glib
 BuildRequires: yelp-tools
+BuildRequires: git
 
 ExcludeArch:    s390 s390x
 
@@ -46,6 +44,9 @@ Requires: gvfs-afc
 Requires: libdmapsharing%{?_isa} >= %{libdmapsharing_version}
 Requires: libsecret%{?_isa} >= %{libsecret_version}
 Requires: media-player-info
+
+BuildRequires: autoconf automake libtool intltool gtk-doc
+Patch0: rb-3.4.2-bug-fixes.patch
 
 Obsoletes: rhythmbox-upnp < %{version}-%{release}
 Provides: rhythmbox-upnp = %{version}-%{release}
@@ -67,7 +68,8 @@ This package contains the development files necessary to create
 a Rhythmbox plugin.
 
 %prep
-%autosetup -p1
+%autosetup -S git -p1
+AUTOPOINT='intltoolize --automake --copy' autoreconf --force --install --verbose
 
 %build
 %configure \
@@ -162,7 +164,6 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas >&/dev/null || :
 %{_libdir}/rhythmbox/plugins/mtpdevice/
 %{_libdir}/rhythmbox/plugins/notification/
 %{_libdir}/rhythmbox/plugins/power-manager/
-%{_libdir}/rhythmbox/plugins/visualizer/
 %{_libdir}/rhythmbox/sample-plugins/
 %{_libexecdir}/rhythmbox-metadata
 %{_mandir}/man1/rhythmbox*.1*
@@ -173,6 +174,15 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas >&/dev/null || :
 %{_datadir}/gir-1.0/*.gir
 
 %changelog
+* Wed Jun 13 2018 Bastien Nocera <bnocera@redhat.com> - 3.4.2-2
++ rhythmbox-3.4.2-2
+- Fix a number of bugs
+- Resolves: #1570024
+
+* Mon Oct 09 2017 Kalev Lember <klember@redhat.com> - 3.4.2-1
+- Update to 3.4.2
+- Resolves: #1570024
+
 * Wed Mar 01 2017 Bastien Nocera <bnocera@redhat.com> - 3.4.1-1
 + rhythmbox-3.4.1-1
 - Rebase to 3.4.1
